@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Tchalado - Pointage</title>
+    <style>
+        body { background: #000; color: #0f0; font-family: 'Courier New', monospace; padding: 20px; text-transform: uppercase; }
+        .header { border-bottom: 2px solid #0f0; margin-bottom: 20px; padding-bottom: 10px; }
+        .ouvrier { border: 1px solid #1a1a1a; padding: 15px; margin-bottom: 15px; border-radius: 8px; background: #050505; }
+        .name { font-size: 1.2em; font-weight: bold; color: #fff; display: block; margin-bottom: 10px; }
+        input { background: #111; color: #0f0; border: 1px solid #0f0; padding: 8px; width: 60px; font-size: 1em; }
+        button { background: #0f0; color: #000; border: none; padding: 10px 15px; font-weight: bold; cursor: pointer; border-radius: 4px; }
+        .result { margin-top: 10px; color: #fff; font-size: 0.9em; border-left: 3px solid #0f0; padding-left: 10px; display: none; }
+        .wa-btn { background: #25D366; color: white; width: 100%; margin-top: 20px; padding: 15px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div>CHANTIER : TADEMAÏT</div>
+        <div>ARCHITECTE : TCHALADO</div>
+    </div>
+
+    <div id="app"></div>
+    
+    <button class="wa-btn" onclick="envoyerWhatsApp()">PARTAGER AU COMPTABLE (WA)</button>
+
+    <script>
+        const equipe = ["Le Russe", "Zaparo", "Zepe", "Salim", "Yannick"];
+        const app = document.getElementById('app');
+        let rapports = {};
+
+        equipe.forEach(nom => {
+            app.innerHTML += `
+                <div class="ouvrier">
+                    <span class="name">${nom}</span>
+                    HEURES : <input type="number" id="h-${nom}" value="8" onchange="calculer('${nom}')">
+                    <div id="res-${nom}" class="result"></div>
+                </div>`;
+            calculer(nom);
+        });
+
+        function calculer(nom) {
+            const h = document.getElementById(`h-${nom}`).value;
+            const total = h * 250;
+            const resDiv = document.getElementById(`res-${nom}`);
+            resDiv.style.display = "block";
+            resDiv.innerText = "TOTAL : " + total + " DA";
+            rapports[nom] = {h, total};
+        }
+
+        function envoyerWhatsApp() {
+            let texte = "RAPPORT DE PAIE - TADEMAÏT\n--------------------------\n";
+            for (let nom in rapports) {
+                texte += `${nom} : ${rapports[nom].h}h = ${rapports[nom].total} DA\n`;
+            }
+            window.open(`https://wa.me/?text=${encodeURIComponent(texte)}`);
+        }
+    </script>
+</body>
+</html>
+  
